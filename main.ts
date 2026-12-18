@@ -1,12 +1,11 @@
-// A working best-game-01 entry (Node 22, standard library only): the game is this directory's
-// game/ folder, plain static files a desktop browser loads offline (game/index.html and its ES
-// modules, no library and no network request), and the program hands it in. It copies game/ and
-// screenshots/ from beside this file to /output and writes /output/dossier.json, the summary the
-// judge reads, with the vendored make.fun library. A starting point, not a winner: Block Dodger, a
-// plain 2D canvas game where a paddle dodges falling blocks and catches coins, with a title screen,
-// score, lives and levels, game over and restart, flat colours and no sound. Build your own game
-// (any genre, any library you vendor under game/, or none), put your 3 or 4 PNG or JPEG screenshots
-// in screenshots/ (the first by name is the cover) and run it.
+// Ember Lantern Duel (Node 22, standard library only): the game is this directory's game/ folder,
+// plain static files a desktop browser loads offline (game/index.html and its ES modules, no library
+// and no network request), and this program hands it in. It copies game/ and screenshots/ from beside
+// this file to /output and writes /output/dossier.json, the summary the judge reads, with the
+// vendored make.fun library. The game: a three-lane card duel against the Lantern Keeper — 24-card
+// decks, growing mana, Guard/Swift/Spark/Mend/Surge creatures and six spells, a planning AI, and
+// title, help, pause, win and loss screens. Screenshots in screenshots/ are real renders of the
+// game's own scenes (tools/capture.mjs drives ?shot=title|table|win|loss in headless Chrome).
 //
 // Serve it locally with `node serve.ts`, then open http://localhost:8080.
 // Outside the grader's container, MAKEFUN_OUTPUT_DIR stands in for /output:
