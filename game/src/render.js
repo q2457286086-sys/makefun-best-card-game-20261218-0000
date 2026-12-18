@@ -22,7 +22,7 @@ function svgArt(key, element) {
     turtle: `<path d="M28 62 Q30 34 60 32 Q90 34 92 62Z" fill="#3f9e8f"/><path d="M44 44 Q60 36 76 44 Q76 58 60 60 Q44 58 44 44Z" fill="#2e8fd6" opacity="0.55"/><circle cx="94" cy="56" r="8" fill="#7cc7ee"/>${eye(96, 54)}<ellipse cx="42" cy="66" rx="8" ry="4" fill="#7cc7ee"/><ellipse cx="78" cy="66" rx="8" ry="4" fill="#7cc7ee"/>`,
     stag: `<path d="M44 30 Q34 14 26 16 M44 30 Q40 16 34 10 M76 30 Q86 14 94 16 M76 30 Q80 16 86 10" stroke="#8a6d3b" stroke-width="3.4" fill="none" stroke-linecap="round"/><ellipse cx="60" cy="52" rx="17" ry="19" fill="#c9a06c"/><path d="M52 64 Q60 72 68 64" fill="#e8d3ae"/>${eye(53, 48)}${eye(67, 48)}<circle cx="60" cy="62" r="2.6" fill="#4a3520"/><path d="M60 26 Q54 18 60 10 Q66 18 60 26Z" fill="#66bb6a"/>`,
     whelp: `<circle cx="60" cy="50" r="16" fill="#ff8a5c"/><path d="M44 44 Q26 34 22 18 Q40 22 48 36Z" fill="#e8642c"/><path d="M76 44 Q94 34 98 18 Q80 22 72 36Z" fill="#e8642c"/>${eye(54, 48)}${eye(66, 48)}<path d="M54 58 Q60 62 66 58" stroke="#1d1408" stroke-width="2.2" fill="none" stroke-linecap="round"/><circle cx="60" cy="30" r="4" fill="#ffd166"/>`,
-    owl: `<ellipse cx="60" cy="50" rx="19" ry="21" fill="#a08b6d"/><circle cx="52" cy="44" r="7" fill="#e8dcc4"/><circle cx="68" cy="44" r="7" fill="#e8dcc4"/>${eye(52, 44)}${eye(68, 44)}<path d="M57 52 L63 52 L60 57Z" fill="#e8a33d"/><path d="M46 30 L42 20 L54 26Z" fill="#7d6f57"/><path d="M74 30 L78 20 L66 26Z" fill="#7d6f57"/>`,
+    owl: `<path d="M46 30 L42 20 L54 26Z" fill="#c9b48c" stroke="#8a6d3b" stroke-width="1.5"/><path d="M74 30 L78 20 L66 26Z" fill="#c9b48c" stroke="#8a6d3b" stroke-width="1.5"/><ellipse cx="60" cy="50" rx="19" ry="21" fill="#e6d7b8" stroke="#8a6d3b" stroke-width="2"/><ellipse cx="60" cy="59" rx="11" ry="10" fill="#f7ecd2"/><path d="M44 52 Q42 62 48 68 M76 52 Q78 62 72 68" stroke="#b8a88e" stroke-width="2.4" fill="none" stroke-linecap="round"/><circle cx="52" cy="44" r="7.5" fill="#fff8e6" stroke="#e8a33d" stroke-width="1.6"/><circle cx="68" cy="44" r="7.5" fill="#fff8e6" stroke="#e8a33d" stroke-width="1.6"/>${eye(52, 44)}${eye(68, 44)}<path d="M50 36 Q60 41 70 36" stroke="#8a6d3b" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M57 52 L63 52 L60 57Z" fill="#ffb347"/>`,
     serpent: `<path d="M24 62 Q40 30 62 44 Q84 58 96 34" stroke="#2e8fd6" stroke-width="11" fill="none" stroke-linecap="round"/><circle cx="97" cy="32" r="9" fill="#7cc7ee"/>${eye(99, 30)}<path d="M104 36 L112 38 L104 41Z" fill="#e8642c"/><path d="M40 40 Q34 28 26 30 Q32 42 40 40Z" fill="#bfe6fb"/>`,
     ram: `<path d="M40 36 Q24 36 26 22 Q38 20 44 30Z" fill="#e8dcc4"/><path d="M80 36 Q96 36 94 22 Q82 20 76 30Z" fill="#e8dcc4"/><ellipse cx="60" cy="50" rx="17" ry="19" fill="#d9c7a7"/><path d="M48 66 Q60 74 72 66 L68 76 L52 76Z" fill="#b8a88e"/>${eye(53, 48)}${eye(67, 48)}<circle cx="56" cy="58" r="1.8" fill="#4a3f30"/><circle cx="64" cy="58" r="1.8" fill="#4a3f30"/>`,
     guardian: `<path d="M60 74 L60 40" stroke="#4a3520" stroke-width="7" stroke-linecap="round"/><circle cx="60" cy="30" r="17" fill="#43a047"/><circle cx="44" cy="38" r="11" fill="#66bb6a"/><circle cx="76" cy="38" r="11" fill="#66bb6a"/>${eye(55, 32)}${eye(65, 32)}<path d="M42 58 Q30 52 26 42 M78 58 Q90 52 94 42" stroke="#4a3520" stroke-width="4" fill="none" stroke-linecap="round"/>`,
@@ -122,10 +122,13 @@ function handCard(state, inst, index, ui) {
   const selected = ui.selectedHand === index;
   const n = state.player.hand.length;
   const mid = (n - 1) / 2;
-  const rot = (index - mid) * 2.6;
-  const lift = Math.abs(index - mid) * 3.5;
+  const rot = (index - mid) * 1.7;
+  const lift = Math.abs(index - mid) * 2.2;
+  // Fan overlap stays shallow so no neighbor ever covers a card's HP badge;
+  // a full 7-card hand overlaps a touch more to fit the row.
+  const overlap = index === 0 ? 0 : (n >= 7 ? -14 : -8);
   return `<div class="hand-card ${def.kind} ${selected ? 'selected' : ''} ${affordable ? 'affordable' : 'dim'}"
-      style="--el:${e.color};--el-deep:${e.deep};--rot:${rot}deg;--lift:${lift}px;z-index:${selected ? 30 : index + 1}"
+      style="--el:${e.color};--el-deep:${e.deep};--rot:${rot}deg;--lift:${lift}px;margin-left:${overlap}px;z-index:${selected ? 30 : index + 1}"
       data-action="hand" data-index="${index}" title="${def.name} — ${def.text}">
     <span class="cost-gem">${def.cost}</span>
     <span class="rarity ${def.rarity}" title="${def.rarity}"></span>
@@ -167,6 +170,7 @@ function aiHandBacks(state) {
   for (let i = 0; i < n; i++) {
     out += `<span class="card-back" style="--i:${i}"><span class="back-lantern">🏮</span></span>`;
   }
+  if (n > 0) out += `<span class="ai-hand-count" title="The Keeper holds ${n} cards">×${n}</span>`;
   return `<div class="ai-hand" title="The Keeper holds ${n} cards">${out}</div>`;
 }
 

@@ -52,12 +52,15 @@
   .crystal.full { background: radial-gradient(circle at 35% 35%, #bfe6fb, #2e8fd6 70%); box-shadow: 0 0 6px rgba(46,143,214,.8); }
   .mana-note { color: #bfe6fb; font-size: 14px; }
   .piles { display: flex; flex-direction: column; gap: 2px; font-size: 13px; color: #d8c9a8; margin-left: auto; text-align: right; }
-  .ai-hand { display: flex; margin: 4px auto 0; }
-  .card-back { width: 44px; height: 62px; margin-left: -16px; border-radius: 6px; border: 2px solid #a97c3f;
+  .ai-hand { display: flex; margin: 8px auto 0; position: relative; }
+  .card-back { width: 56px; height: 78px; margin-left: -20px; border-radius: 7px; border: 2px solid #a97c3f;
     background: repeating-linear-gradient(45deg, #5c2e1e 0 6px, #4a2417 6px 12px); display: flex; align-items: center; justify-content: center;
     transform: rotate(calc((var(--i) - 2) * 3deg)); box-shadow: 0 4px 8px rgba(0,0,0,.4); }
   .card-back:first-child { margin-left: 0; }
-  .back-lantern { font-size: 20px; filter: drop-shadow(0 0 4px rgba(255,179,71,.9)); }
+  .back-lantern { font-size: 24px; filter: drop-shadow(0 0 4px rgba(255,179,71,.9)); }
+  .ai-hand-count { position: absolute; right: -12px; bottom: -7px; z-index: 6; line-height: 1.15;
+    background: linear-gradient(180deg, #ffd166, #e8a33d); color: #4a2c00; border: 2px solid #8a5a12;
+    border-radius: 11px; padding: 1px 9px; font-size: 16px; font-weight: bold; box-shadow: 0 4px 8px rgba(0,0,0,.45); }
   .top-buttons { display: flex; gap: 8px; }
   .icon-btn { width: 38px; height: 38px; border-radius: 10px; border: 2px solid #a97c3f; cursor: pointer;
     background: linear-gradient(180deg, #4a3520, #2b1d0e); color: #ffe9a8; font-size: 17px; font-family: inherit; }
@@ -115,7 +118,7 @@
   /* Hand */
   .hand { display: flex; justify-content: center; align-items: flex-end; flex: 1; min-height: 196px; padding-bottom: 22px; }
   .hand-empty { color: rgba(243,229,207,.5); font-style: italic; padding-bottom: 60px; }
-  .hand-card { width: 134px; height: 182px; margin-left: -22px; border-radius: 12px; position: relative; cursor: pointer;
+  .hand-card { width: 134px; height: 182px; margin-left: -8px; border-radius: 12px; position: relative; cursor: pointer;
     background: linear-gradient(180deg, var(--el-deep), #1d1408 140%); border: 2.5px solid var(--el);
     padding: 6px 7px; box-shadow: 0 10px 20px rgba(0,0,0,.55); flex: none;
     transform: rotate(var(--rot)) translateY(var(--lift)); transition: transform .16s, box-shadow .16s; }
@@ -134,7 +137,7 @@
   .h-type { display: flex; align-items: center; gap: 3px; font-size: 11.5px; color: #e8dcc4; margin-top: 3px; }
   .h-text { font-size: 11px; line-height: 1.25; color: #f3e5cf; margin-top: 3px; min-height: 38px;
     background: rgba(255,243,214,.08); border-radius: 6px; padding: 3px 5px; }
-  .h-stats { display: flex; justify-content: space-between; margin-top: 3px; }
+  .h-stats { display: flex; justify-content: space-between; margin-top: 3px; padding: 0 8px; }
   .h-stats .atk, .h-stats .hp { font-size: 16px; font-weight: bold; padding: 0 8px; border-radius: 8px; }
   .h-stats .atk { background: #8f2f12; color: #ffd9c2; } .h-stats .hp { background: #14507e; color: #d6efff; }
   .h-key { position: absolute; bottom: 4px; right: 6px; font-size: 11px; color: rgba(255,243,214,.55);
